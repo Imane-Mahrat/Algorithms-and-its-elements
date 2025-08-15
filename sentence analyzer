@@ -1,0 +1,32 @@
+def analyze_sentence():
+    sentence = input("Enter a sentence ending with a period: ")
+    
+    char_count = 0
+    word_count = 0  
+    vowel_count = 0
+    
+    vowels = "aeiouAEIOU"
+    new_word = True
+    
+    for char in sentence:
+        char_count += 1
+        
+        if char in vowels:
+            vowel_count += 1
+            
+        if char == ' ':
+            new_word = True
+        elif char == '.':
+            if not new_word:
+                word_count += 1
+            break
+        else:
+            if new_word:
+                word_count += 1
+                new_word = False
+    
+    print(f"Characters: {char_count}")
+    print(f"Words: {word_count}")  
+    print(f"Vowels: {vowel_count}")
+
+analyze_sentence()
